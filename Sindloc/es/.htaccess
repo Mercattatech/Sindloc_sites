@@ -1,0 +1,40 @@
+# =============================================================================
+# Apache — SINDLOC-RJ (Vite + React Router)
+# Coloque o conteúdo da pasta dist/ na raiz do domínio (ou ajuste RewriteBase).
+# Requer: mod_rewrite e AllowOverride All no VirtualHost.
+# =============================================================================
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Raiz do site = domínio principal (ex.: https://seudominio.com.br/)
+  RewriteBase /
+
+  # Se o site estiver em subpasta, use por exemplo: RewriteBase /sindloc/
+  # e descomente a linha acima com o caminho correto.
+
+  # Não reescrever arquivos e pastas que existem no disco (JS, CSS, imagens, etc.)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Demais URLs → index.html (SPA: rotas como /admin, /admin/login, etc.)
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Evita listagem de diretórios
+Options -Indexes
+
+# Tipos comuns (ajuste se o servidor não servir corretamente)
+<IfModule mod_mime.c>
+  AddType application/javascript js mjs
+  AddType text/css css
+  AddType image/svg+xml svg svgz
+</IfModule>
+
+# (Opcional) Redirecionar HTTP → HTTPS — descomente se o certificado SSL estiver ativo
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} !=on
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# </IfModule>
